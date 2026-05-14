@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-root-bg: #0B0D0F;
+  --color-root-green: #5FB644;
+  --color-root-green-dark: #4a9235;
+  --color-root-card: #111418;
+  --color-root-border: #1e2328;
+  --color-root-muted: #6b7280;
+  --font-heading: "Archivo Black", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B0D0F;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Archivo Black', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-root-green {
+    color: #5FB644;
+  }
+
+  .bg-root-green {
+    background-color: #5FB644;
+  }
+
+  .border-root-green {
+    border-color: #5FB644;
+  }
+
+  /* Neon glow on hover for CTA buttons */
+  .btn-primary {
+    @apply bg-root-green text-root-bg font-heading px-6 py-3 rounded transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    background-color: #4a9235;
+    box-shadow: 0 0 18px rgba(95, 182, 68, 0.4);
+  }
+
+  /* Card base */
+  .card-dark {
+    @apply bg-root-card border border-root-border rounded-lg overflow-hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0D0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #5FB644;
+  border-radius: 3px;
+}
